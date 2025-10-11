@@ -11,7 +11,7 @@
 
 #include "cd_command.h"
 
-short cd_command(char *token) {
+int cd_command(char *token) {
 /* return 1 for home dir, -1 for fail, 0 for anything else  */
 
 	token = strtok(NULL, "\n");

@@ -89,7 +89,7 @@ int main(int argc, char *argv[]) {
 
 		// ctrl-d and empty prompt then close cli
 		if (input == NULL) {
-			printf("clsoing cli...\n");
+			printf("closing cli...\n");
 			active = 0;
 			break;
 		}
@@ -121,6 +121,7 @@ int main(int argc, char *argv[]) {
 		if (tok_ptr != NULL) {
 			short command_type = input_verification(tok_ptr);
 
+			int cd_status;
 			switch(command_type) {
 				case -1:
 				// bg process case
@@ -131,7 +132,7 @@ int main(int argc, char *argv[]) {
 
 				case 1:
 				// cd command case
-				short cd_status = cd_command(tok_ptr);
+				cd_status = cd_command(tok_ptr);
 				if (cd_status == -1) {
 					printf("Something went wrong!\n");
 				} else {
